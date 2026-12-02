@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baltic | Calzado Original Traído de Estonia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Reemplaza con tu Public Key de EmailJS
+            emailjs.init({ publicKey: "TU_PUBLIC_KEY_AQUI" });
+        })();
+    </script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nordic: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            dark: '#0f172a'
+                        },
+                        amberAccent: '#f59e0b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(7, 89, 133, 0.75) 100%), 
+                        url('https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-nordic-500 selection:text-white">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed w-full top-0 z-40 glass-nav border-b border-slate-800 transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-nordic-600 to-sky-400 rounded-xl flex items-center justify-center text-white font-display font-extrabold text-xl shadow-lg shadow-nordic-500/30 group-hover:scale-105 transition-transform">
+                        B
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-2xl tracking-wider text-white">BALTIC<span class="text-nordic-500">.</span></span>
+                        <span class="text-[9px] uppercase tracking-widest text-slate-400 -mt-1">Estonian Quality</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Inicio</a>
+                    <a href="#catalogo" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Catálogo</a>
+                    <a href="#nosotros" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Sobre Baltic</a>
+                    <a href="#estonia" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Sello Estonio</a>
+                    <a href="#necesidades" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Encuesta</a>
+                    <a href="#contacto" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Action Icons (Cart & Mobile Menu Trigger) -->
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative p-2.5 text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 rounded-full transition-all focus:outline-none">
+                        <i class="fa-solid fa-cart-shopping text-lg"></i>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-nordic-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900">0</span>
+                    </button>
+
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block py-2 text-base font-medium text-slate-300 hover:text-sky-400">Inicio</a>
+            <a href="#catalogo" class="mobile-link block py-2 text-base font-medium text-slate-300 hover:text-sky-400">Catálogo</a>
+            <a href="#nosotros" class="mobile-link block py-2 text-base font-medium text-slate-300 hover:text-sky-400">Sobre Baltic</a>
+            <a href="#estonia" class="mobile-link block py-2 text-base font-medium text-slate-300 hover:text-sky-400">Sello Estonio</a>
+            <a href="#necesidades" class="mobile-link block py-2 text-base font-medium text-slate-300 hover:text-sky-400">Encuesta / Necesidades</a>
+            <a href="#contacto" class="mobile-link block py-2 text-base font-medium text-slate-300 hover:text-sky-400">Contacto</a>
+        </div>
+    </header>
+
+    <!-- SHOPPING CART SIDEBAR DRAWER -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-opacity duration-300 opacity-0">
+        <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div id="cartPanel" class="w-screen max-w-md bg-slate-900 text-slate-100 shadow-2xl border-l border-slate-800 flex flex-col transform translate-x-full transition-transform duration-300 pointer-events-auto">
+                
+                <!-- Drawer Header -->
+                <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                    <h2 class="text-lg font-display font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-nordic-500"></i>
+                        Tu Carrito Baltic
+                    </h2>
+                    <button id="closeCartBtn" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Content Container -->
+                <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Dynamic items rendered via JS -->
+                    <p id="emptyCartMsg" class="text-center text-slate-400 py-12">Tu carrito está vacío por el momento.</p>
+                </div>
+
+                <!-- Cart Footer -->
+                <div class="p-6 border-t border-slate-800 bg-slate-950/50 space-y-4">
+                    <div class="flex justify-between text-base font-semibold text-slate-200">
+                        <span>Total estimado:</span>
+                        <span id="cartTotal" class="text-nordic-500 font-bold">$0</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-gradient-to-r from-nordic-600 to-sky-500 hover:from-nordic-500 hover:to-sky-400 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span>Procesar Pedido</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="pt-20">
+
+        <!-- 1. HERO SECTION -->
+        <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center hero-bg overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto text-center space-y-8 z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nordic-500/20 border border-nordic-500/40 text-sky-300 text-sm font-medium backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                    Calzado 100% Original Importado Directamente de Estonia
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white tracking-tight leading-tight">
+                    Estilo Nórdico en Cada <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-nordic-500">Paso que Das</span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-300 font-light leading-relaxed">
+                    Descubre la fusión perfecta entre la ingeniería deportiva europea, la durabilidad contra climas exigentes y un diseño casual minimalista y vanguardista.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#catalogo" class="w-full sm:w-auto px-8 py-4 bg-nordic-500 hover:bg-nordic-600 text-white font-semibold rounded-xl shadow-xl shadow-nordic-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        Explorar Colección
+                        <i class="fa-solid fa-arrow-down-long"></i>
+                    </a>
+                    <a href="#estonia" class="w-full sm:w-auto px-8 py-4 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold rounded-xl backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                        Conoce el Origen
+                        <i class="fa-solid fa-compass text-sky-400"></i>
+                    </a>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 border-t border-slate-800/80 max-w-4xl mx-auto">
+                    <div>
+                        <p class="text-3xl font-display font-bold text-white">100%</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Garantía Original</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-display font-bold text-white">Tallin</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Origen Importación</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-display font-bold text-white">+1,200</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Clientes Satisfechos</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-display font-bold text-white">24-48h</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Envíos Rápidos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NOSOTROS / ORIGEN ESTONIA -->
+        <section id="nosotros" class="py-24 bg-slate-900 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <div class="space-y-6">
+                        <div class="inline-block text-nordic-500 font-semibold text-sm uppercase tracking-widest">
+                            Sobre Baltic & Estonia
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white leading-tight">
+                            Pasión por el Calzado con Estándar Digital y Nórdico
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong class="text-white">Baltic</strong> nace con el propósito de conectar a nuestros clientes con el calzado deportivo y casual más exclusivo proveniente de Estonia, una de las naciones líderes en innovación, sostenibilidad y diseño funcional en Europa del Norte.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed text-sm">
+                            Seleccionamos minuciosamente pares que destacan por su comodidad ergónomica, resistencia a la intemperie y estética urbana moderna. Fortalecemos nuestra presencia digital para brindarte una atención personalizada, segura e innovadora.
+                        </p>
+
+                        <!-- Feature Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                            <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
+                                <i class="fa-solid fa-shield-halved text-nordic-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="text-white font-medium text-sm">Autenticidad Probada</h4>
+                                    <p class="text-xs text-slate-400">Certificación directa del proveedor estonio.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
+                                <i class="fa-solid fa-truck-fast text-nordic-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="text-white font-medium text-sm">Logística Directa</h4>
+                                    <p class="text-xs text-slate-400">Importación sin intermediarios innecesarios.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Grid -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-nordic-600 to-sky-500 rounded-2xl opacity-20 blur-xl"></div>
+                        <div class="relative grid grid-cols-2 gap-4">
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=600" alt="Zapatilla Baltic" class="rounded-xl shadow-lg w-full h-64 object-cover transform transition hover:scale-105 duration-300 border border-slate-700">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600" alt="Zapatilla Deportiva" class="rounded-xl shadow-lg w-full h-64 object-cover transform translate-y-6 transition hover:scale-105 duration-300 border border-slate-700">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. VENTAJAS DE ESTONIA / SELLO NÓRDICO -->
+        <section id="estonia" class="py-20 bg-slate-950 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-display font-bold text-white mb-4">¿Por qué Elegir Calzado Estonio?</h2>
+                    <p class="text-slate-400">
+                        Estonia combina artesanía tradicional europea con materiales de alto desempeño para resistir diversos climas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl hover:border-nordic-500/50 transition-all group">
+                        <div class="w-12 h-12 bg-nordic-500/10 text-nordic-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-nordic-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-snowflake"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Resistencia y Adaptabilidad</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Diseñados para climas dinámicos. Materiales impermeables y suelas de alta tracción aprobadas en superficies del norte de Europa.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl hover:border-nordic-500/50 transition-all group">
+                        <div class="w-12 h-12 bg-nordic-500/10 text-nordic-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-nordic-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Diseño Minimalista & Sostenible</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Líneas sobrias y elegantes que nunca pasan de moda, combinadas con estándares éticos de producción europea.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl hover:border-nordic-500/50 transition-all group">
+                        <div class="w-12 h-12 bg-nordic-500/10 text-nordic-500 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-nordic-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Confort Ergonómico Avanzado</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Plantillas amortiguadas ideales para largas jornadas urbanas o rutinas de entrenamiento intensivo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CATÁLOGO INTERACTIVO DE PRODUCTOS -->
+        <section id="catalogo" class="py-24 bg-slate-900 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-nordic-500 font-semibold text-sm uppercase tracking-widest">Nuestra Colección</span>
+                        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-1">Catálogo Exclusivo Baltic</h2>
+                    </div>
+
+                    <!-- Filters Bar -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="filterProducts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-nordic-500 text-white transition-all">
+                            Todos
+                        </button>
+                        <button onclick="filterProducts('deportivo', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all">
+                            Deportivos
+                        </button>
+                        <button onclick="filterProducts('casual', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all">
+                            Casual
+                        </button>
+                        <button onclick="filterProducts('novedades', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all">
+                            Novedades
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Products will be populated dynamically via JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. FORMULARIO INTERACTIVO DE RECOLECCIÓN DE INFORMACIÓN -->
+        <section id="necesidades" class="py-24 bg-slate-950 border-b border-slate-800 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-nordic-500 font-semibold text-sm uppercase tracking-wider">Ayúdanos a Mejorar</span>
+                        <h2 class="text-3xl font-display font-bold text-white mt-2">Diagnóstico de Necesidades y Opinión Baltic</h2>
+                        <p class="text-slate-400 text-sm mt-3">
+                            En Baltic estamos optimizando nuestros canales digitales y de distribución. Tu experiencia nos permite traer los modelos que realmente deseas.
+                        </p>
+                    </div>
+
+                    <form id="needsSurveyForm" class="space-y-6" onsubmit="handleSurveySubmit(event)">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-slate-300 mb-2">Nombre Completo</label>
+                                <input type="text" required placeholder="Ej. Carlos Mendoza" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-nordic-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-slate-300 mb-2">Correo Electrónico</label>
+                                <input type="email" required placeholder="ejemplo@correo.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-nordic-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-slate-300 mb-2">¿Qué uso le das principalmente a tu calzado?</label>
+                                <select required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-nordic-500 text-sm">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="deporte">Deporte / Running / Gimnasio</option>
+                                    <option value="casual">Uso diario casual / Trabajo</option>
+                                    <option value="urbano">Estilo urbano / Colección</option>
+                                    <option value="ambos">Mixto (Deportivo + Casual)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-slate-300 mb-2">¿Qué canal prefieres para recibir novedades?</label>
+                                <select required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-nordic-500 text-sm">
+                                    <option value="">Selecciona un canal</option>
+                                    <option value="whatsapp">WhatsApp Directo</option>
+                                    <option value="email">Correo / Newsletter</option>
+                                    <option value="instagram">Instagram / Redes Sociales</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase font-semibold text-slate-300 mb-2">¿Qué características valoras más al comprar calzado importado?</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <label class="flex items-center space-x-2 bg-slate-950/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-slate-600">
+                                    <input type="checkbox" class="rounded text-nordic-500 focus:ring-0">
+                                    <span>Diseño Exclusivo</span>
+                                </label>
+                                <label class="flex items-center space-x-2 bg-slate-950/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-slate-600">
+                                    <input type="checkbox" class="rounded text-nordic-500 focus:ring-0">
+                                    <span>Comodidad</span>
+                                </label>
+                                <label class="flex items-center space-x-2 bg-slate-950/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-slate-600">
+                                    <input type="checkbox" class="rounded text-nordic-500 focus:ring-0">
+                                    <span>Precio Accesible</span>
+                                </label>
+                                <label class="flex items-center space-x-2 bg-slate-950/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-slate-600">
+                                    <input type="checkbox" class="rounded text-nordic-500 focus:ring-0">
+                                    <span>Envío Rápido</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase font-semibold text-slate-300 mb-2">Sugerencias o Modelos que te gustaría ver en Baltic</label>
+                            <textarea rows="3" placeholder="Escribe tus comentarios u observaciones..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-nordic-500 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-nordic-500 hover:bg-nordic-600 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Enviar Información de Diagnóstico</span>
+                        </button>
+                    </form>
+
+                    <!-- Confirmation Notice (Hidden by default) -->
+                    <div id="surveySuccess" class="hidden text-center py-8 space-y-4">
+                        <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto border border-emerald-500/40">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">¡Gracias por tu aporte!</h3>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto">
+                            Tus respuestas han sido registradas para mejorar nuestra atención digital y adaptar la oferta de calzado estonio a tus gustos.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. RESEÑAS / TESTIMONIOS -->
+        <section class="py-20 bg-slate-900 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-nordic-500 font-semibold text-sm uppercase tracking-widest">Experiencias</span>
+                    <h2 class="text-3xl font-display font-bold text-white mt-1">Lo que Dicen Nuestros Clientes</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex text-amberAccent space-x-1 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "Compré los Tallin Air Pro para correr y la amortiguación es superior a marcas tradicionales. El acabado de origen estonio se nota al instante."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-2">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-nordic-500 font-bold">MA</div>
+                            <div>
+                                <h4 class="text-white text-sm font-semibold">Miguel Ángel R.</h4>
+                                <p class="text-xs text-slate-500">Comprador verificado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex text-amberAccent space-x-1 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "Los Baltic Nordic Urban son comodísimos para la oficina y el uso diario. Además, la atención al cliente por WhatsApp fue rápida y clara."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-2">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-nordic-500 font-bold">VL</div>
+                            <div>
+                                <h4 class="text-white text-sm font-semibold">Valeria L.</h4>
+                                <p class="text-xs text-slate-500">Compradora verificada</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex text-amberAccent space-x-1 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "La calidad del cuero y las costuras de las zapatillas impresiona. Llegaron en 48 horas en su caja original con certificado de Estonia."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-2">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-nordic-500 font-bold">LC</div>
+                            <div>
+                                <h4 class="text-white text-sm font-semibold">Laura C.</h4>
+                                <p class="text-xs text-slate-500">Compradora verificada</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex text-amberAccent space-x-1 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "Excelente calidad y 100% originales. El envío llegó antes de lo esperado y el empaque impecable."
+                        </p>
+                        <div class="flex items-center space-x-3 pt-2">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-nordic-500 font-bold">DP</div>
+                            <div>
+                                <h4 class="text-white text-sm font-semibold">Daniel P.</h4>
+                                <p class="text-xs text-slate-500">Comprador verificado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACTO / FOOTER -->
+        <footer id="contacto" class="bg-slate-950 pt-16 pb-10 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                    <div class="space-y-4">
+                        <span class="font-display font-extrabold text-2xl tracking-wider text-white">BALTIC<span class="text-nordic-500">.</span></span>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Importación directa de calzado original deportivo y casual desde Estonia con garantía de autenticidad.
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="text-white font-semibold text-sm uppercase tracking-wider">Enlaces Rápidos</h4>
+                        <ul class="space-y-2 text-sm text-slate-400">
+                            <li><a href="#catalogo" class="hover:text-sky-400 transition-colors">Catálogo de Calzado</a></li>
+                            <li><a href="#nosotros" class="hover:text-sky-400 transition-colors">Sobre Nosotros</a></li>
+                            <li><a href="#necesidades" class="hover:text-sky-400 transition-colors">Encuesta de Preferencias</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="text-white font-semibold text-sm uppercase tracking-wider">Atención al Cliente</h4>
+                        <p class="text-slate-400 text-sm"><i class="fa-solid fa-location-dot text-nordic-500 mr-2"></i>Envíos Nacionales Seguros</p>
+                        <p class="text-slate-400 text-sm"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i>317 739 8834 (Soporte Directo)</p>
+                        <p class="text-slate-400 text-sm"><i class="fa-solid fa-envelope text-nordic-500 mr-2"></i>borkan942@gmail.com</p>
+                    </div>
+                </div>
+                <div class="pt-8 text-center text-xs text-slate-500">
+                    © 2026 Baltic Footwear. Todos los derechos reservados.
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE PASARELA DE PAGO (CHECKOUT)                                  -->
+    <!-- ===================================================================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <!-- Backdrop -->
+        <div onclick="closeCheckout()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden text-slate-100">
+                
+                <!-- Header Modal -->
+                <div class="px-6 py-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-nordic-500/20 text-nordic-500 flex items-center justify-center">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Pasarela de Pago Segura</h3>
+                            <p class="text-xs text-slate-400">Completa tus datos de envío y método de pago</p>
+                        </div>
+                    </div>
+                    <button onclick="closeCheckout()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Contenido del Formulario de Pago -->
+                <form id="paymentForm" onsubmit="processPayment(event)" class="p-6 sm:p-8 space-y-6">
+                    
+                    <!-- Resumen rápido del pedido -->
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Resumen de Compra</p>
+                            <p id="checkoutSummaryItems" class="text-sm text-slate-200 font-medium mt-0.5">0 artículos</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-slate-400">Total a Pagar</p>
+                            <p id="checkoutTotalAmount" class="text-xl font-display font-bold text-nordic-500">$0</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 1: Datos de Envío -->
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-nordic-500 text-white text-xs flex items-center justify-center">1</span>
+                            Datos de Envío
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Nombre y Apellido *</label>
+                                <input type="text" id="payName" required placeholder="Ej. Andrés Gómez" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="payPhone" required placeholder="Ej. 300 123 4567" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Ciudad / Departamento *</label>
+                                <input type="text" id="payCity" required placeholder="Ej. Pasto, Nariño" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Dirección de Entrega *</label>
+                                <input type="text" id="payAddress" required placeholder="Calle / Carrera / Barrio" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2: Selección de Método de Pago -->
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-nordic-500 text-white text-xs flex items-center justify-center">2</span>
+                            Información de Pago
+                        </h4>
+
+                        <!-- Selector de Método -->
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" onclick="selectPaymentMethod('card')" id="btnMethodCard" class="payment-method-btn border-2 border-nordic-500 bg-nordic-500/10 rounded-xl p-3 text-center transition-all">
+                                <i class="fa-solid fa-credit-card text-lg text-nordic-500 mb-1"></i>
+                                <p class="text-xs font-semibold text-white">Tarjeta</p>
+                            </button>
+                            <button type="button" onclick="selectPaymentMethod('transfer')" id="btnMethodTransfer" class="payment-method-btn border border-slate-700 bg-slate-950 rounded-xl p-3 text-center hover:border-slate-500 transition-all">
+                                <i class="fa-solid fa-building-columns text-lg text-slate-400 mb-1"></i>
+                                <p class="text-xs font-semibold text-slate-300">Transferencia / Nequi</p>
+                            </button>
+                            <button type="button" onclick="selectPaymentMethod('cod')" id="btnMethodCod" class="payment-method-btn border border-slate-700 bg-slate-950 rounded-xl p-3 text-center hover:border-slate-500 transition-all">
+                                <i class="fa-solid fa-hand-holding-dollar text-lg text-slate-400 mb-1"></i>
+                                <p class="text-xs font-semibold text-slate-300">Contraentrega</p>
+                            </button>
+                        </div>
+
+                        <!-- Campos Tarjeta Crédito/Débito -->
+                        <div id="cardFields" class="space-y-4 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Número de Tarjeta *</label>
+                                <div class="relative">
+                                    <input type="text" id="cardNumber" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatCardNumber(this)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                                    <div class="absolute right-3 top-2.5 flex gap-1.5 text-slate-400 text-lg">
+                                        <i class="fa-brands fa-cc-visa"></i>
+                                        <i class="fa-brands fa-cc-mastercard"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Fecha Expiración (MM/AA) *</label>
+                                    <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/AA" oninput="formatExpiry(this)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Código Seguridad (CVV) *</label>
+                                    <input type="password" id="cardCvv" maxlength="4" placeholder="123" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-nordic-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Transferencia / Nequi -->
+                        <div id="transferFields" class="hidden bg-slate-950/60 p-4 rounded-2xl border border-slate-800 text-sm space-y-2">
+                            <p class="text-slate-300 font-medium">Datos para transferencia directa:</p>
+                            <p class="text-xs text-slate-400">• <strong class="text-white">Nequi / Daviplata:</strong> 317 739 8834 (Baltic Importaciones)</p>
+                            <p class="text-xs text-slate-400">• <strong class="text-white">Bancolombia Ahorros:</strong> 000-000000-00</p>
+                            <p class="text-xs text-sky-400 pt-1">Al confirmar, te redirigiremos para enviar el comprobante por WhatsApp.</p>
+                        </div>
+
+                        <!-- Info Contraentrega -->
+                        <div id="codFields" class="hidden bg-slate-950/60 p-4 rounded-2xl border border-slate-800 text-sm">
+                            <p class="text-slate-300">Pagas en efectivo al recibir tus zapatillas en la puerta de tu casa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Botón Finalizar Pago -->
+                    <button type="submit" id="submitPaymentBtn" class="w-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>Confirmar y Pagar Pedido</span>
+                    </button>
+                </form>
+
+                <!-- Pantalla de Pago Exitoso (Oculta inicialmente) -->
+                <div id="paymentSuccessScreen" class="hidden p-10 text-center space-y-4">
+                    <div class="w-20 h-20 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-4xl mx-auto border border-emerald-500/40 animate-bounce">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-white">¡Pago Procesado con Éxito!</h3>
+                    <p class="text-slate-300 text-sm max-w-md mx-auto">
+                        Hemos recibido tu orden <strong id="orderReference" class="text-sky-400">#BLT-0000</strong>. Nos pondremos en contacto contigo pronto para coordinar la entrega de tu calzado original.
+                    </p>
+                    <button onclick="finishOrder()" class="mt-4 px-8 py-3 bg-nordic-500 hover:bg-nordic-600 text-white font-semibold rounded-xl transition-all">
+                        Volver a la Tienda
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT COMPLETO (CATÁLOGO COP + CARRITO + EMAILJS + WHATSAPP)     -->
+    <!-- ===================================================================== -->
+    <script>
+        // Configuración de notificaciones de la tienda
+        const TIENDA_CONFIG = {
+            whatsappNumero: "573177398834", // Código de país (57) + 3177398834
+            emailServiceID: "TU_SERVICE_ID_AQUI",
+            emailTemplateID: "TU_TEMPLATE_ID_AQUI"
+        };
+
+        // Formateador de moneda para Pesos Colombianos (COP)
+        const formatoCOP = new Intl.NumberFormat('es-CO', {
+            style: 'currency',
+            currency: 'COP',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        });
+
+        // 1. BASE DE DATOS DE PRODUCTOS (PRECIOS EN COP)
+        const products = [
+            {
+                id: 1,
+                name: "Tallin Air Force Nordic White",
+                category: "casual",
+                price: 483000,
+                badge: "Más Vendido",
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=600",
+                description: "Cuero premium importado de Estonia con suela amortiguada de alta resistencia."
+            },
+            {
+                id: 2,
+                name: "Baltic Runner Pro Crimson",
+                category: "deportivo",
+                price: 546000,
+                badge: "Deportivo",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600",
+                description: "Diseño aerodinámico ultraligero con malla transpirable para entrenamiento intensivo."
+            },
+            {
+                id: 3,
+                name: "Estonia Court Classic Retro",
+                category: "novedades",
+                price: 567000,
+                badge: "Nuevo",
+                image: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&q=80&w=600",
+                description: "Estilo urbano europeo con acabados cosidos a mano y plantilla ergonómica."
+            },
+            {
+                id: 4,
+                name: "Nordic Frost High-Top",
+                category: "novedades",
+                price: 609000,
+                badge: "Exclusivo",
+                image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&q=80&w=600",
+                description: "Soporte de tobillo reforzado y materiales repelentes al agua."
+            },
+            {
+                id: 5,
+                name: "Baltic Velocity Boost",
+                category: "deportivo",
+                price: 462000,
+                badge: "Running",
+                image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=600",
+                description: "Retorno de energía superior en cada zancada con suela antideslizante."
+            },
+            {
+                id: 6,
+                name: "Riga Minimalist Street",
+                category: "casual",
+                price: 414000,
+                badge: "Casual",
+                image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&q=80&w=600",
+                description: "Comodidad versátil para el día a día con estética minimalista escandinava."
+            }
+        ];
+
+        let cart = [];
+        let selectedPaymentMethod = 'card';
+
+        // 2. RENDERIZAR CATÁLOGO
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                grid.innerHTML += `
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden hover:border-nordic-500/50 transition-all group flex flex-col">
+                        <div class="relative h-64 overflow-hidden bg-slate-900">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-nordic-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                ${product.badge}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <p class="text-xs text-sky-400 uppercase tracking-wider font-semibold">${product.category}</p>
+                                <h3 class="text-lg font-display font-bold text-white mt-1">${product.name}</h3>
+                                <p class="text-slate-400 text-xs mt-2 leading-relaxed">${product.description}</p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                                <span class="text-xl font-display font-extrabold text-white">${formatoCOP.format(product.price)}</span>
+                                <button onclick="addToCart(${product.id})" class="px-4 py-2.5 bg-nordic-500 hover:bg-nordic-600 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-nordic-500/20">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category, clickedBtn) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-nordic-500', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            if (clickedBtn) {
+                clickedBtn.classList.remove('bg-slate-800', 'text-slate-300');
+                clickedBtn.classList.add('bg-nordic-500', 'text-white');
+            }
+            renderProducts(category);
+        }
+
+        // 3. LÓGICA DEL CARRITO LATERAL
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartPanel = document.getElementById('cartPanel');
+
+        function openCart() {
+            cartDrawer.classList.remove('pointer-events-none', 'opacity-0');
+            cartPanel.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('pointer-events-none', 'opacity-0');
+            cartPanel.classList.add('translate-x-full');
+        }
+
+        document.getElementById('cartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+        // Menú móvil
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            openCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                removeFromCart(productId);
+            } else {
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const countEl = document.getElementById('cartCount');
+            const totalEl = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            countEl.textContent = totalItems;
+            totalEl.textContent = formatoCOP.format(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p id="emptyCartMsg" class="text-center text-slate-400 py-12">Tu carrito está vacío por el momento.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1">
+                        <h4 class="text-sm font-semibold text-white line-clamp-1">${item.name}</h4>
+                        <p class="text-xs text-nordic-500 font-bold">${formatoCOP.format(item.price * item.qty)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">-</button>
+                            <span class="text-xs font-semibold">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-slate-500 hover:text-rose-400 p-1">
+                        <i class="fa-solid fa-trash text-sm"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 4. FUNCIONES DE LA PASARELA DE PAGO (CHECKOUT)
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Tu carrito está vacío. Agrega al menos un par de calzado antes de continuar.");
+                return;
+            }
+
+            closeCart();
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            document.getElementById('checkoutSummaryItems').textContent = `${totalItems} ${totalItems === 1 ? 'par seleccionado' : 'pares seleccionados'}`;
+            document.getElementById('checkoutTotalAmount').textContent = formatoCOP.format(totalPrice);
+
+            document.getElementById('paymentForm').classList.remove('hidden');
+            document.getElementById('paymentSuccessScreen').classList.add('hidden');
+            selectPaymentMethod('card');
+
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+
+            document.querySelectorAll('.payment-method-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-nordic-500', 'bg-nordic-500/10');
+                btn.classList.add('border', 'border-slate-700', 'bg-slate-950');
+            });
+
+            const activeBtn = method === 'card' ? 'btnMethodCard' : method === 'transfer' ? 'btnMethodTransfer' : 'btnMethodCod';
+            const btnEl = document.getElementById(activeBtn);
+            btnEl.classList.remove('border', 'border-slate-700', 'bg-slate-950');
+            btnEl.classList.add('border-2', 'border-nordic-500', 'bg-nordic-500/10');
+
+            document.getElementById('cardFields').classList.toggle('hidden', method !== 'card');
+            document.getElementById('transferFields').classList.toggle('hidden', method !== 'transfer');
+            document.getElementById('codFields').classList.toggle('hidden', method !== 'cod');
+
+            document.getElementById('cardNumber').required = (method === 'card');
+            document.getElementById('cardExpiry').required = (method === 'card');
+            document.getElementById('cardCvv').required = (method === 'card');
+        }
+
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            input.value = value;
+        }
+
+        function formatExpiry(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            input.value = value;
+        }
+
+        // Procesar pago y enviar notificaciones reales por EmailJS y WhatsApp
+        async function processPayment(event) {
+            event.preventDefault();
+
+            const btn = document.getElementById('submitPaymentBtn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Procesando pedido y enviando notificaciones...</span>`;
+
+            const ref = '#BLT-' + Math.floor(1000 + Math.random() * 9000);
+            const clienteNombre = document.getElementById('payName').value;
+            const clienteTelefono = document.getElementById('payPhone').value;
+            const clienteCiudad = document.getElementById('payCity').value;
+            const clienteDireccion = document.getElementById('payAddress').value;
+
+            const nombresMetodos = {
+                card: 'Tarjeta Crédito / Débito',
+                transfer: 'Transferencia / Nequi',
+                cod: 'Pago Contraentrega'
+            };
+            const metodoTexto = nombresMetodos[selectedPaymentMethod] || selectedPaymentMethod;
+
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const totalFormateado = formatoCOP.format(totalPrice);
+
+            const listaProductos = cart.map(item => 
+                `• ${item.qty}x ${item.name} (${formatoCOP.format(item.price * item.qty)})`
+            ).join('\n');
+
+            const templateParams = {
+                order_id: ref,
+                customer_name: clienteNombre,
+                customer_phone: clienteTelefono,
+                customer_city: clienteCiudad,
+                customer_address: clienteDireccion,
+                payment_method: metodoTexto,
+                order_items: listaProductos,
+                order_total: totalFormateado
+            };
+
+            try {
+                await emailjs.send(
+                    TIENDA_CONFIG.emailServiceID,
+                    TIENDA_CONFIG.emailTemplateID,
+                    templateParams
+                );
+                console.log('Correo de notificación enviado correctamente.');
+            } catch (error) {
+                console.error('Error al enviar correo (verifica tus claves de EmailJS):', error);
+            }
+
+            const mensajeWhatsApp = 
+                `👟 *NUEVO PEDIDO BALTIC (${ref})*\n\n` +
+                `👤 *Cliente:* ${clienteNombre}\n` +
+                `📱 *Teléfono:* ${clienteTelefono}\n` +
+                `📍 *Envío:* ${clienteDireccion} - ${clienteCiudad}\n` +
+                `💳 *Pago:* ${metodoTexto}\n\n` +
+                `🛒 *Detalle del Pedido:*\n${listaProductos}\n\n` +
+                `💰 *Total:* ${totalFormateado}`;
+
+            const urlWhatsApp = `https://wa.me/${TIENDA_CONFIG.whatsappNumero}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+
+            document.getElementById('orderReference').textContent = ref;
+            document.getElementById('paymentForm').classList.add('hidden');
+            document.getElementById('paymentSuccessScreen').classList.remove('hidden');
+
+            const successScreen = document.getElementById('paymentSuccessScreen');
+            let waBtn = document.getElementById('waConfirmBtn');
+            if (!waBtn) {
+                waBtn = document.createElement('a');
+                waBtn.id = 'waConfirmBtn';
+                waBtn.target = '_blank';
+                waBtn.className = 'inline-flex items-center justify-center gap-2 mt-3 mr-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all';
+                waBtn.innerHTML = `<i class="fa-brands fa-whatsapp text-lg"></i> <span>Enviar Resumen por WhatsApp</span>`;
+                successScreen.insertBefore(waBtn, successScreen.lastElementChild);
+            }
+            waBtn.href = urlWhatsApp;
+
+            if (selectedPaymentMethod === 'transfer') {
+                window.open(urlWhatsApp, '_blank');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+            cart = [];
+            updateCartUI();
+            document.getElementById('paymentForm').reset();
+        }
+
+        function finishOrder() {
+            closeCheckout();
+        }
+
+        // 5. FORMULARIO DE ENCUESTA DE DIAGNÓSTICO
+        function handleSurveySubmit(event) {
+            event.preventDefault();
+            document.getElementById('needsSurveyForm').classList.add('hidden');
+            document.getElementById('surveySuccess').classList.remove('hidden');
+        }
+
+        // Inicializar catálogo al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+        });
+    </script>
+</body>
+</html>
